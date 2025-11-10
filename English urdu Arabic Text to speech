@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Language Text to Speech - Urdu, Arabic, Quran, English</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-tab {
+            font-size: 16px;
+            font-weight: 600;
+            color: #555;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-tab.active {
+            background: #007AFF;
+            color: white;
+        }
+
+        .time {
+            font-size: 14px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        /* Text Area */
+        .text-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .text-input {
+            width: 100%;
+            height: 250px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            padding: 1.5rem;
+            font-size: 16px;
+            font-family: inherit;
+            resize: vertical;
+            margin-bottom: 1rem;
+            background: #f8f9fa;
+            line-height: 1.6;
+        }
+
+        .text-input:focus {
+            outline: none;
+            border-color: #007AFF;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+        }
+
+        .text-counter {
+            text-align: right;
+            color: #666;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Language Quick Select */
+        .language-quick-select {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .lang-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 20px;
+            background: white;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active {
+            background: #007AFF;
+            color: white;
+            border-color: #007AFF;
+        }
+
+        /* Generate Section */
+        .generate-section {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .generate-btn {
+            background: linear-gradient(135deg, #007AFF, #5856D6);
+            color: white;
+            border: none;
+            padding: 1.2rem 3rem;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 122, 255, 0.3);
+        }
+
+        .generate-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 122, 255, 0.4);
+        }
+
+        .generate-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .export-options {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .export-select {
+            padding: 0.75rem 1rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            background: white;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        /* Voice Section */
+        .voice-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #1d1d1f;
+        }
+
+        .library-info {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter {
+            padding: 0.6rem 1.2rem;
+            background: #f0f0f0;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            font-weight: 500;
+        }
+
+        .filter.active {
+            background: #007AFF;
+            color: white;
+            border-color: #007AFF;
+        }
+
+        .filter:hover {
+            background: #e5e5e5;
+        }
+
+        .filter.active:hover {
+            background: #0056CC;
+        }
+
+        /* Voice List */
+        .voice-list {
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        .voice-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            margin-bottom: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .voice-item.active {
+            border-color: #007AFF;
+            background: linear-gradient(135deg, #f0f8ff, #e6f2ff);
+            transform: translateX(5px);
+        }
+
+        .voice-item:hover {
+            border-color: #007AFF;
+            box-shadow: 0 4px 12px rgba(0, 122, 255, 0.1);
+        }
+
+        .voice-info {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .voice-name {
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            color: #1d1d1f;
+            font-size: 16px;
+        }
+
+        .voice-lang {
+            font-size: 13px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .voice-desc {
+            font-size: 12px;
+            color: #888;
+            margin-top: 0.2rem;
+        }
+
+        .play-btn {
+            background: #007AFF;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .play-btn:hover {
+            background: #0056CC;
+            transform: scale(1.1);
+        }
+
+        .play-btn.playing {
+            background: #FF3B30;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Audio Player */
+        .audio-player {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            z-index: 1000;
+            border: 2px solid #e1e5e9;
+        }
+
+        .audio-player.hidden {
+            display: none;
+        }
+
+        .close-btn {
+            background: #FF3B30;
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: #FF1A1A;
+            transform: scale(1.1);
+        }
+
+        /* Loading */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #ffffff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 0.5rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Quran Specific Styles */
+        .quran-verse {
+            font-family: 'Traditional Arabic', 'Scheherazade New', serif;
+            font-size: 18px;
+            line-height: 2;
+            text-align: right;
+            direction: rtl;
+        }
+
+        .arabic-text {
+            font-family: 'Traditional Arabic', 'Scheherazade New', serif;
+            font-size: 16px;
+            line-height: 2;
+            text-align: right;
+            direction: rtl;
+        }
+
+        .urdu-text {
+            font-family: 'Jameel Noori Nastaleeq', 'Urdu Typesetting', serif;
+            font-size: 16px;
+            line-height: 2;
+            text-align: right;
+            direction: rtl;
+        }
+
+        /* Scrollbar */
+        .voice-list::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .voice-list::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        .voice-list::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 4px;
+        }
+
+        .voice-list::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+                gap: 1rem;
+            }
+            
+            .header {
+                padding: 1rem;
+            }
+            
+            .nav-tabs {
+                gap: 1rem;
+            }
+            
+            .text-input {
+                height: 200px;
+            }
+        }
+
+        /* Voice Category Sections */
+        .voice-category {
+            margin-bottom: 2rem;
+        }
+
+        .category-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #007AFF;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e1e5e9;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-tabs">
+            <div class="nav-tab active">Text to Speech</div>
+            <div class="nav-tab">Voice Changer</div>
+        </div>
+        <div class="time" id="currentTime">11:35 AM</div>
+    </header>
+
+    <div class="container">
+        <!-- Left Column -->
+        <div class="left-column">
+            <!-- Language Quick Select -->
+            <div class="text-section">
+                <div class="language-quick-select">
+                    <button class="lang-btn active" data-lang="english">English</button>
+                    <button class="lang-btn" data-lang="urdu">اردو</button>
+                    <button class="lang-btn" data-lang="arabic">العربية</button>
+                    <button class="lang-btn" data-lang="quran">القرآن الكريم</button>
+                    <button class="lang-btn" data-lang="hindi">हिन्दी</button>
+                    <button class="lang-btn" data-lang="french">Français</button>
+                </div>
+
+                <!-- Text Input -->
+                <textarea class="text-input" id="textInput" placeholder="Start typing your text here...">In a small village, a cat named Whiskers discovered a magic fish in a pond. The fish promised three wishes in exchange for its freedom. Whiskers wished for endless fish, a cozy bed, and a bell that rang softly. The fish granted all three wishes and swam away, leaving Whiskers content and purring in the sun.</textarea>
+                <div class="text-counter">
+                    <span id="charCount">308/10000</span>
+                </div>
+            </div>
+
+            <!-- Generate Button -->
+            <div class="generate-section">
+                <button class="generate-btn" id="generateBtn">
+                    Generate Speech
+                </button>
+                <div class="export-options">
+                    <select class="export-select" id="exportFormat">
+                        <option value="mp3">MP3</option>
+                        <option value="wav">WAV</option>
+                        <option value="video">For Video</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column - Voice Selection -->
+        <div class="voice-section">
+            <div class="section-title">Select a Voice</div>
+            <div class="library-info">Voice Library (24)</div>
+
+            <!-- Filters -->
+            <div class="filters">
+                <div class="filter active" data-filter="all">All</div>
+                <div class="filter" data-filter="english">English</div>
+                <div class="filter" data-filter="urdu">Urdu</div>
+                <div class="filter" data-filter="arabic">Arabic</div>
+                <div class="filter" data-filter="quran">Quran</div>
+                <div class="filter" data-filter="female">Female</div>
+                <div class="filter" data-filter="male">Male</div>
+            </div>
+
+            <!-- Voice List -->
+            <div class="voice-list" id="voiceList">
+                <!-- English Voices -->
+                <div class="voice-category">
+                    <div class="category-title">English Voices</div>
+                    
+                    <div class="voice-item active" data-voice="jessi" data-lang="english" data-gender="female">
+                        <div class="voice-info">
+                            <div class="voice-name">Jessi</div>
+                            <div class="voice-lang">English (American)</div>
+                            <div class="voice-desc">Clear and friendly female voice</div>
+                        </div>
+                        <button class="play-btn" data-sample="Hello! I'm Jessi. Welcome to multi-language text to speech.">▶</button>
+                    </div>
+
+                    <div class="voice-item" data-voice="adam" data-lang="english" data-gender="male">
+                        <div class="voice-info">
+                            <div class="voice-name">Adam</div>
+                            <div class="voice-lang">English (American)</div>
+                            <div class="voice-desc">Professional male voice</div>
+                        </div>
+                        <button class="play-btn" data-sample="Hi there! I'm Adam. Ready to convert your text to natural speech.">▶</button>
+                    </div>
+
+                    <div class="voice-item" data-voice="emma" data-lang="english" data-gender="female">
+                        <div class="voice-info">
+                            <div class="voice-name">Emma</div>
+                            <div class="voice-lang">English (British)</div>
+                            <div class="voice-desc">Elegant British accent</div>
+                        </div>
+                        <button class="play-btn" data-sample="Good day! I'm Emma with a British accent.">▶</button>
+                    </div>
+                </div>
+
+                <!-- Urdu Voices -->
+                <div class="voice-category">
+                    <div class="category-title">اردو آوازیں</div>
+                    
+                    <div class="voice-item" data-voice="zeeba" data-lang="urdu" data-gender="female">
+                        <div class="voice-info">
+                            <div class="voice-name">زیبہ</div>
+                            <div class="voice-lang">Urdu (Pakistan)</div>
+                            <div class="voice-desc">نرم اور شائستہ آواز</div>
+                        </div>
+                        <button class="play-btn" data-sample="السلام علیکم! میں زیبہ ہوں۔ یہ اردو کی آواز ہے۔">▶</button>
+                    </div>
+
+                    <div class="voice-item" data-voice="fazan" data-lang="urdu" data-gender="male">
+                        <div class="voice-info">
+                            <div class="voice-name">فیضان</div>
+                            <div class="voice-lang">Urdu (Pakistan)</div>
+                            <div class="voice-desc">پر وقار مردانہ آواز</div>
+                        </div>
+                        <button class="play-btn" data-sample="السلام علیکم! میں فیضان ہوں۔ آپ کیسے ہیں؟">▶</button>
+                    </div>
+
+                    <div class="voice-item" data-voice="nida" data-lang="urdu" data-gender="female">
+                        <div class="voice-info">
+                            <div class="voice-name">ندا</div>
+                            <div class="voice-lang">Urdu (India)</div>
+                            <div class="voice-desc">شائستہ ہندی اردو آواز</div>
+                        </div>
+                        <button class="play-btn" data-sample="ہیلو، میں ندا ہوں۔ آپ سب کو میرا سلام۔">▶</button>
+                    </div>
+                </div>
+
+                <!-- Arabic Voices -->
+                <div class="voice-category">
+                    <div class="category-title">الأصوات العربية</div>
+                    
+                    <div class="voice-item" data-voice="nour" data-lang="arabic" data-gender="female">
+                        <div class="voice-info">
+                            <div class="voice-name">نور</div>
+                            <div class="voice-lang">Arabic (Modern Standard)</div>
+                            <div class="voice-desc">صوت أنثوي واضح</div>
+                        </div>
+                        <button class="play-btn" data-sample="السلام عليكم. أنا نور. كيف يمكنني مساعدتك؟">▶</button>
+                    </div>
+
+                    <div class="voice-item" data-voice="yousef" data-lang="arabic" data-gender="male">
+                        <div class="voice-info">
+                            <div class="voice-name">يوسف</div>
+                            <div class="voice-lang">Arabic (Egyptian)</div>
+                            <div class="voice-desc">صوت رجالي مصري</div>
+                        </div>
+                        <button class="play-btn" data-sample="أهلاً وسهلاً. أنا يوسف من مصر.">▶</button>
+                    </div>
+
+                    <div class="voice-item" data-voice="leila" data-lang="arabic" data-gender="female">
+                        <div class="voice-info">
+                            <div class="voice-name">ليلى</div>
+                            <div class="voice-lang">Arabic (Gulf)</div>
+                            <div class="voice-desc">صوت أنثوي خليجي</div>
+                        </div>
+                        <button class="play-btn" data-sample="مرحباً. أنا ليلى من الخليج العربي.">▶</button>
+                    </div>
+                </div>
+
+                <!-- Quran Voices -->
+                <div class="voice-category">
+                    <div class="category-title">تلاوات قرآنية</div>
+                    
+                    <div class="voice-item" data-voice="mishary" data-lang="quran" data-gender="male">
+                        <div class="voice-info">
+                            <div class="voice-name">مشاري راشد</div>
+                            <div class="voice-lang">Quran Recitation</div>
+                            <div class="voice-desc">تلاوة مجودة</div>
+                        </div>
+                        <button class="play-btn" data-sample="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ">▶</button>
+                    </div>
+
+                    <div class="voice-item" data-voice="hudhaify" data-lang="quran" data-gender="male">
+                        <div class="voice-info">
+                            <div class="voice-name">حذيفة</div>
+                            <div class="voice-lang">Quran Recitation</div>
+                            <div class="voice-desc">صوت جهوري</div>
+                        </div>
+                        <button class="play-btn" data-sample="الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ">▶</button>
+                    </div>
+
+                    <div class="voice-item" data-voice="sudais" data-lang="quran" data-gender="male">
+                        <div class="voice-info">
+                            <div class="voice-name">السديس</div>
+                            <div class="voice-lang">Quran Recitation</div>
+                            <div class="voice-desc">تلاوة مرتلة</div>
+                        </div>
+                        <button class="play-btn" data-sample="مَالِكِ يَوْمِ الدِّينِ">▶</button>
+                    </div>
+                </div>
+
+                <!-- Other Languages -->
+                <div class="voice-category">
+                    <div class="category-title">Other Languages</div>
+                    
+                    <div class="voice-item" data-voice="priya" data-lang="hindi" data-gender="female">
+                        <div class="voice-info">
+                            <div class="voice-name">प्रिया</div>
+                            <div class="voice-lang">Hindi (India)</div>
+                            <div class="voice-desc">मधुर आवाज</div>
+                        </div>
+                        <button class="play-btn" data-sample="नमस्ते! मैं प्रिया हूं। आप कैसे हैं?">▶</button>
+                    </div>
+
+                    <div class="voice-item" data-voice="marie" data-lang="french" data-gender="female">
+                        <div class="voice-info">
+                            <div class="voice-name">Marie</div>
+                            <div class="voice-lang">French</div>
+                            <div class="voice-desc">Voix française claire</div>
+                        </div>
+                        <button class="play-btn" data-sample="Bonjour! Je m'appelle Marie. Comment allez-vous?">▶</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Player -->
+    <div class="audio-player hidden" id="audioPlayer">
+        <audio controls id="generatedAudio" style="min-width: 300px;"></audio>
+        <button class="close-btn" id="closePlayer">×</button>
+    </div>
+
+    <script>
+        // DOM Elements
+        const textInput = document.getElementById('textInput');
+        const charCount = document.getElementById('charCount');
+        const generateBtn = document.getElementById('generateBtn');
+        const voiceItems = document.querySelectorAll('.voice-item');
+        const playButtons = document.querySelectorAll('.play-btn');
+        const filters = document.querySelectorAll('.filter');
+        const langButtons = document.querySelectorAll('.lang-btn');
+        const audioPlayer = document.getElementById('audioPlayer');
+        const generatedAudio = document.getElementById('generatedAudio');
+        const closePlayer = document.getElementById('closePlayer');
+        const currentTime = document.getElementById('currentTime');
+        const voiceList = document.getElementById('voiceList');
+
+        // Speech Synthesis
+        const speechSynth = window.speechSynthesis;
+        let currentUtterance = null;
+        let selectedVoice = 'jessi';
+        let currentLanguage = 'english';
+
+        // Update time
+        function updateTime() {
+            const now = new Date();
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            
+            hours = hours % 12;
+            hours = hours ? hours : 12;
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            
+            currentTime.textContent = `${hours}:${minutes} ${ampm}`;
+        }
+
+        // Character counter
+        textInput.addEventListener('input', function() {
+            const count = this.value.length;
+            charCount.textContent = `${count}/10000`;
+            
+            if (count > 9500) {
+                charCount.style.color = '#FF3B30';
+            } else if (count > 8000) {
+                charCount.style.color = '#FF9500';
+            } else {
+                charCount.style.color = '#666';
+            }
+        });
+
+        // Language quick select
+        langButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                langButtons.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentLanguage = this.dataset.lang;
+                
+                // Update placeholder text based on language
+                switch(currentLanguage) {
+                    case 'urdu':
+                        textInput.placeholder = 'اپنا متن یہاں لکھیں...';
+                        break;
+                    case 'arabic':
+                        textInput.placeholder = 'اكتب النص هنا...';
+                        break;
+                    case 'quran':
+                        textInput.placeholder = 'اكتب الآيات القرآنية هنا...';
+                        break;
+                    case 'hindi':
+                        textInput.placeholder = 'अपना पाठ यहाँ लिखें...';
+                        break;
+                    case 'french':
+                        textInput.placeholder = 'Écrivez votre texte ici...';
+                        break;
+                    default:
+                        textInput.placeholder = 'Start typing your text here...';
+                }
+                
+                // Auto-select sample text for Quran
+                if (currentLanguage === 'quran') {
+                    textInput.value = 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ الرَّحْمَٰنِ الرَّحِيمِ مَالِكِ يَوْمِ الدِّينِ';
+                    textInput.classList.add('quran-verse');
+                } else {
+                    textInput.classList.remove('quran-verse');
+                }
+                
+                textInput.dispatchEvent(new Event('input'));
+            });
+        });
+
+        // Initialize
+        textInput.dispatchEvent(new Event('input'));
+        updateTime();
+        setInterval(updateTime, 60000);
+
+        // Voice selection
+        voiceItems.forEach(item => {
+            item.addEventListener('click', function() {
+                voiceItems.forEach(v => v.classList.remove('active'));
+                this.classList.add('active');
+                selectedVoice = this.dataset.voice;
+                currentLanguage = this.dataset.lang;
+            });
+        });
+
+        // Filter voices
+        filters.forEach(filter => {
+            filter.addEventListener('click', function() {
+                filters.forEach(f => f.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filterType = this.dataset.filter;
+                filterVoices(filterType);
+            });
+        });
+
+        // Play sample - REAL TTS
+        playButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const sampleText = this.dataset.sample;
+                const voiceItem = this.closest('.voice-item');
+                const voiceName = voiceItem.dataset.voice;
+                
+                stopSpeech();
+                speakText(sampleText, voiceName);
+                
+                this.classList.add('playing');
+                this.textContent = '⏸';
+            });
+        });
+
+        // Generate audio - REAL TTS
+        generateBtn.addEventListener('click', function() {
+            const text = textInput.value.trim();
+            
+            if (!text) {
+                alert('Please enter some text to convert to speech');
+                return;
+            }
+            
+            if (text.length > 10000) {
+                alert('Text cannot exceed 10000 characters');
+                return;
+            }
+            
+            // Show loading
+            const originalText = this.innerHTML;
+            this.innerHTML = '<div class="loading"></div> Generating...';
+            this.disabled = true;
+            
+            stopSpeech();
+            
+            setTimeout(() => {
+                speakText(text, selectedVoice);
+                audioPlayer.classList.remove('hidden');
+                
+                this.innerHTML = originalText;
+                this.disabled = false;
+            }, 500);
+        });
+
+        // Close player
+        closePlayer.addEventListener('click', function() {
+            audioPlayer.classList.add('hidden');
+            stopSpeech();
+        });
+
+        // Text-to-Speech function with multi-language support
+        function speakText(text, voiceName) {
+            if (speechSynth.speaking) {
+                speechSynth.cancel();
+            }
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            
+            // Get available voices
+            const voices = speechSynth.getVoices();
+            
+            // Configure based on selected voice
+            let voiceConfig = {
+                lang: 'en-US',
+                rate: 1.0,
+                pitch: 1.0,
+                volume: 1.0
+            };
+            
+            // Set language and voice properties based on selection
+            switch(voiceName) {
+                // English Voices
+                case 'jessi':
+                case 'emma':
+                    voiceConfig.lang = 'en-US';
+                    voiceConfig.rate = 1.0;
+                    voiceConfig.pitch = 1.1;
+                    break;
+                case 'adam':
+                    voiceConfig.lang = 'en-US';
+                    voiceConfig.rate = 0.9;
+                    voiceConfig.pitch = 0.9;
+                    break;
+                
+                // Urdu Voices (using Hindi as closest available)
+                case 'zeeba':
+                case 'nida':
+                case 'fazan':
+                    voiceConfig.lang = 'hi-IN';
+                    voiceConfig.rate = 0.8;
+                    voiceConfig.pitch = voiceName === 'fazan' ? 0.8 : 1.1;
+                    break;
+                
+                // Arabic Voices
+                case 'nour':
+                case 'yousef':
+                case 'leila':
+                    voiceConfig.lang = 'ar-SA';
+                    voiceConfig.rate = 0.8;
+                    voiceConfig.pitch = voiceName === 'yousef' ? 0.8 : 1.0;
+                    break;
+                
+                // Quran Voices
+                case 'mishary':
+                case 'hudhaify':
+                case 'sudais':
+                    voiceConfig.lang = 'ar-SA';
+                    voiceConfig.rate = 0.7;
+                    voiceConfig.pitch = 0.9;
+                    break;
+                
+                // Hindi
+                case 'priya':
+                    voiceConfig.lang = 'hi-IN';
+                    voiceConfig.rate = 1.0;
+                    voiceConfig.pitch = 1.1;
+                    break;
+                
+                // French
+                case 'marie':
+                    voiceConfig.lang = 'fr-FR';
+                    voiceConfig.rate = 1.0;
+                    voiceConfig.pitch = 1.0;
+                    break;
+            }
+            
+            // Apply configuration
+            utterance.lang = voiceConfig.lang;
+            utterance.rate = voiceConfig.rate;
+            utterance.pitch = voiceConfig.pitch;
+            utterance.volume = voiceConfig.volume;
+            
+            // Try to find matching system voice
+            const systemVoice = voices.find(voice => 
+                voice.lang.startsWith(voiceConfig.lang.split('-')[0])
+            );
+            
+            if (systemVoice) {
+                utterance.voice = systemVoice;
+            }
+            
+            // Event handlers
+            utterance.onstart = function() {
+                updatePlayButtons('⏸', true);
+            };
+            
+            utterance.onend = function() {
+                updatePlayButtons('▶', false);
+            };
+            
+            utterance.onerror = function(event) {
+                console.error('Speech error:', event);
+                updatePlayButtons('▶', false);
+                
+                // Fallback: Use browser's default TTS
+                if (event.error === 'not-allowed') {
+                    const fallbackUtterance = new SpeechSynthesisUtterance(text);
+                    speechSynth.speak(fallbackUtterance);
+                }
+            };
+            
+            currentUtterance = utterance;
+            speechSynth.speak(utterance);
+        }
+
+        // Stop speech
+        function stopSpeech() {
+            if (speechSynth.speaking) {
+                speechSynth.cancel();
+                updatePlayButtons('▶', false);
+            }
+        }
+
+        // Update play buttons
+        function updatePlayButtons(text, isPlaying) {
+            playButtons.forEach(btn => {
+                btn.textContent = text;
+                if (isPlaying) {
+                    btn.classList.add('playing');
+                } else {
+                    btn.classList.remove('playing');
+                }
+            });
+        }
+
+        // Filter voices
+        function filterVoices(filter) {
+            const categories = document.querySelectorAll('.voice-category');
+            
+            categories.forEach(category => {
+                const voices = category.querySelectorAll('.voice-item');
+                let categoryVisible = false;
+                
+                voices.forEach(voice => {
+                    const voiceLang = voice.dataset.lang;
+                    const voiceGender = voice.dataset.gender;
+                    
+                    let shouldShow = false;
+                    
+                    switch(filter) {
+                        case 'all':
+                            shouldShow = true;
+                            break;
+                        case 'english':
+                            shouldShow = voiceLang === 'english';
+                            break;
+                        case 'urdu':
+                            shouldShow = voiceLang === 'urdu';
+                            break;
+                        case 'arabic':
+                            shouldShow = voiceLang === 'arabic';
+                            break;
+                        case 'quran':
+                            shouldShow = voiceLang === 'quran';
+                            break;
+                        case 'female':
+                            shouldShow = voiceGender === 'female';
+                            break;
+                        case 'male':
+                            shouldShow = voiceGender === 'male';
+                            break;
+                        default:
+                            shouldShow = true;
+                    }
+                    
+                    voice.style.display = shouldShow ? 'flex' : 'none';
+                    if (shouldShow) categoryVisible = true;
+                });
+                
+                category.style.display = categoryVisible ? 'block' : 'none';
+            });
+        }
+
+        // Wait for voices to be loaded
+        if (speechSynth.onvoiceschanged !== undefined) {
+            speechSynth.onvoiceschanged = function() {
+                console.log('Voices loaded:', speechSynth.getVoices().length);
+            };
+        }
+
+        // Stop speech when page is hidden
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden) {
+                stopSpeech();
+            }
+        });
+
+        // Initialize voice filtering
+        filterVoices('all');
+    </script>
+</body>
+</html>
