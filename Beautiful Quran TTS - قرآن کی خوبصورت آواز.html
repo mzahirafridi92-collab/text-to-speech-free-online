@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<!-- saved from url=(0043)file:///C:/Users/MUHAMMAD/Desktop/html.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beautiful Quran TTS - قرآن کی خوبصورت آواز</title>
+    <link rel="stylesheet" href="./Beautiful Quran TTS - قرآن کی خوبصورت آواز_files/all.min.css">
+    <link href="./Beautiful Quran TTS - قرآن کی خوبصورت آواز_files/css2" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        :root {
+            --primary: #1a472a;
+            --secondary: #d4af37;
+            --accent: #2e8b57;
+            --dark: #0d3312;
+            --light: #f8f8f8;
+            --text: #2c3e50;
+            --gold-light: #f1c40f;
+            --green-light: #27ae60;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a5e1a 0%, #0d3312 100%);
+            color: var(--light);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.03"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="white"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 25px 0;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            font-weight: 600;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            color: #e0e0e0;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .panel {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .panel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .panel h2 {
+            margin-bottom: 25px;
+            color: var(--secondary);
+            text-align: center;
+            font-size: 1.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-weight: 500;
+        }
+        
+        .input-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .input-label {
+            font-size: 1.2rem;
+            color: var(--light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .text-input {
+            width: 100%;
+            height: 320px;
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+        
+        .text-input:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+        
+        .input-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 16px 30px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--gold-light) 100%);
+            color: var(--dark);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+            flex: 1;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(212, 175, 55, 0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(1px);
+        }
+        
+        .btn:disabled {
+            background: #666;
+            color: #999;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.15);
+            color: var(--light);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 7px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .output-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .output-text {
+            width: 100%;
+            height: 320px;
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            overflow-y: auto;
+            transition: all 0.3s ease;
+        }
+        
+        .output-text.arabic {
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            text-align: right;
+            direction: rtl;
+            line-height: 2.5;
+        }
+        
+        .output-text::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        .output-text::-webkit-scrollbar-thumb {
+            background: var(--secondary);
+            border-radius: 5px;
+        }
+        
+        .output-text::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 5px;
+        }
+        
+        .player-controls {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .player-controls:hover {
+            transform: translateY(-5px);
+        }
+        
+        .player-info {
+            text-align: center;
+            margin-bottom: 10px;
+            width: 100%;
+        }
+        
+        .player-title {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+        
+        .player-subtitle {
+            font-size: 1.1rem;
+            color: #b8b8b8;
+        }
+        
+        .progress-container {
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 12px;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary) 0%, var(--gold-light) 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+        
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1rem;
+            color: #b8b8b8;
+        }
+        
+        .player-buttons {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+        
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--secondary);
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .icon-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .icon-btn:disabled {
+            color: #666;
+            cursor: not-allowed;
+            transform: none;
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: none;
+        }
+        
+        .play-btn {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--gold-light) 100%);
+            color: var(--dark);
+            width: 80px;
+            height: 80px;
+            font-size: 2rem;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+        
+        .play-btn:hover {
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--secondary) 100%);
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+        }
+        
+        .settings {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .setting-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px 20px;
+            border-radius: 50px;
+        }
+        
+        .setting-label {
+            font-size: 1rem;
+            color: #b8b8b8;
+            white-space: nowrap;
+        }
+        
+        .setting-select {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 50px;
+            padding: 10px 20px;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .setting-select:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px var(--secondary);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #b8b8b8;
+            font-size: 1rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 15px;
+        }
+        
+        .footer-link {
+            color: var(--secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .footer-link:hover {
+            text-decoration: underline;
+            transform: translateY(-2px);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--gold-light) 100%);
+            color: var(--dark);
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            transform: translateX(150%);
+            transition: transform 0.4s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 500;
+            max-width: 400px;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .sample-texts {
+            margin-top: 25px;
+        }
+        
+        .sample-texts h3 {
+            margin-bottom: 15px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .sample-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .sample-btn {
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 50px;
+            color: var(--light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .sample-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .voice-preview {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+        }
+        
+        .voice-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .voice-option.active {
+            background: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 0 0 2px var(--secondary);
+        }
+        
+        .voice-option:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        @media (max-width: 968px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .panel {
+                padding: 25px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .input-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .player-buttons {
+                gap: 15px;
+            }
+            
+            .icon-btn {
+                width: 55px;
+                height: 55px;
+                font-size: 1.5rem;
+            }
+            
+            .play-btn {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .settings {
+                gap: 15px;
+            }
+            
+            .setting-group {
+                flex-direction: column;
+                gap: 8px;
+                padding: 15px;
+                border-radius: 15px;
+            }
+        }
+        
+        .decoration {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, var(--secondary) 0%, transparent 70%);
+            opacity: 0.1;
+            border-radius: 50%;
+            z-index: -1;
+        }
+        
+        .decoration-1 {
+            top: 10%;
+            left: 5%;
+        }
+        
+        .decoration-2 {
+            bottom: 10%;
+            right: 5%;
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translate(0, 0px); }
+            50% { transform: translate(0, 15px); }
+            100% { transform: translate(0, -0px); }
+        }
+        
+        .highlight {
+            background: rgba(212, 175, 55, 0.3);
+            padding: 2px 5px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="decoration decoration-1 floating"></div>
+    <div class="decoration decoration-2 floating"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-quran logo-icon"></i>
+                <div>
+                    <h1>Beautiful Quran TTS</h1>
+                    <p class="subtitle">Experience the divine beauty of Quranic recitation with our elegant text-to-speech application</p>
+                </div>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="panel">
+                <h2><i class="fas fa-pen-nib"></i> Enter Quranic Text</h2>
+                <div class="input-container">
+                    <label class="input-label">
+                        <i class="fas fa-font"></i>
+                        Paste or type Quranic text (Arabic or English):
+                    </label>
+                    <textarea class="text-input" id="textInput" placeholder="Start typing or paste Quranic text here..."></textarea>
+                    
+                    <div class="sample-texts">
+                        <h3><i class="fas fa-lightbulb"></i> Sample Texts</h3>
+                        <div class="sample-buttons">
+                            <button class="sample-btn" data-text="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ">
+                                <i class="fas fa-star"></i>Bismillah
+                            </button>
+                            <button class="sample-btn" data-textالْحَمْدُ="" لِلَّهِ="" رَبِّ="" الْعَالَمِينَ"="">
+                                <i class="fas fa-star"></i>Alhamdulillah
+                            </button>
+                            <button class="sample-btn" data-text="قُلْ هُوَ اللَّهُ أَحَدٌ">
+                                <i class="fas fa-star"></i>Surah Ikhlas
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="input-buttons">
+                        <button class="btn" id="readBtn">
+                            <i class="fas fa-play-circle"></i>
+                            <span>Read Beautifully</span>
+                        </button>
+                        <button class="btn btn-secondary" id="clearBtn">
+                            <i class="fas fa-broom"></i>
+                            <span>Clear Text</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="panel">
+                <h2><i class="fas fa-volume-up"></i> Recitation Output</h2>
+                <div class="output-container">
+                    <div class="output-text arabic" id="outputText" style="text-align: right; direction: rtl;"><div style="padding: 20px; font-size: 1.2rem; line-height: 1.8;">
+                    <span class="highlight">اَللّٰهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ أَنْ أُشْرِكَ بِكَ شَيْئًا وَأَنَا أَعْلَمُ بِهِ، وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ بِهِ، تُبْتُ عَنْهُ وَتَبَرَّأْتُ مِنَ الْكُفْرِ وَالشِّرْكِ وَالْكِذْبِ وَالْغِيبَةِ وَالْبِدْعَةِ وَالنَّمِيمَةِ وَالْفَوَاحِشِ وَالْبُهْتَانِ وَالْمَعَاصِي كُلِّهَا، وَأَسْلَمْتُ وَأَقُولُ لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَّسُولُ اللّٰهِ</span>
+                </div></div>
+                    
+                    <div class="voice-preview">
+                        <div class="setting-label">Voice Style:</div>
+                        <div class="voice-option active" data-voice="arabic">
+                            <i class="fas fa-mosque"></i>
+                            <span>Arabic Recitation</span>
+                        </div>
+                        <div class="voice-option" data-voice="english">
+                            <i class="fas fa-language"></i>
+                            <span>English Translation</span>
+                        </div>
+                    </div>
+                    
+                    <div class="input-buttons">
+                        <button class="btn" id="copyBtn">
+                            <i class="fas fa-copy"></i>
+                            <span>Copy Text</span>
+                        </button>
+                        <button class="btn btn-secondary" id="saveBtn">
+                            <i class="fas fa-save"></i>
+                            <span>Save Recitation</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="player-controls">
+            <div class="player-info">
+                <div class="player-title" id="currentText">Arabic Quranic Recitation</div>
+                <div class="player-subtitle" id="textInfo">1 beautiful phrases ready</div>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress" id="progressBar" style="width: 100%;"></div>
+                </div>
+                <div class="progress-info">
+                    <span id="currentTime">0:30</span>
+                    <span id="duration">0:30</span>
+                </div>
+            </div>
+            <div class="player-buttons">
+                <button class="icon-btn" id="prevBtn" disabled="">
+                    <i class="fas fa-step-backward"></i>
+                </button>
+                <button class="icon-btn play-btn" id="playPauseBtn"><i class="fas fa-pause"></i></button>
+                <button class="icon-btn" id="nextBtn" disabled="">
+                    <i class="fas fa-step-forward"></i>
+                </button>
+            </div>
+            <div class="settings">
+                <div class="setting-group">
+                    <span class="setting-label"><i class="fas fa-tachometer-alt"></i> Speed:</span>
+                    <select class="setting-select" id="speedSelect">
+                        <option value="0.7">Slow &amp; Beautiful</option>
+                        <option value="1" selected="">Normal</option>
+                        <option value="1.3">Faster</option>
+                    </select>
+                </div>
+                <div class="setting-group">
+                    <span class="setting-label"><i class="fas fa-volume-up"></i> Volume:</span>
+                    <select class="setting-select" id="volumeSelect">
+                        <option value="0.7">Soft</option>
+                        <option value="1" selected="">Normal</option>
+                        <option value="1.3">Loud</option>
+                    </select>
+                </div>
+                <div class="setting-group">
+                    <span class="setting-label"><i class="fas fa-magic"></i> Quality:</span>
+                    <select class="setting-select" id="qualitySelect">
+                        <option value="high">High Quality</option>
+                        <option value="medium" selected="">Balanced</option>
+                        <option value="low">Faster</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Beautiful Quran TTS © 2023 | Experience the divine beauty of Quranic recitation</p>
+            <div class="footer-links">
+                <a href="file:///C:/Users/MUHAMMAD/Desktop/html.html#" class="footer-link">
+                    <i class="fas fa-heart"></i>Support Us
+                </a>
+                <a href="file:///C:/Users/MUHAMMAD/Desktop/html.html#" class="footer-link">
+                    <i class="fas fa-share-alt"></i>Share
+                </a>
+                <a href="file:///C:/Users/MUHAMMAD/Desktop/html.html#" class="footer-link">
+                    <i class="fas fa-info-circle"></i>About
+                </a>
+            </div>
+        </footer>
+    </div>
+
+    <div class="notification" id="notification">
+        <i class="fas fa-music"></i>
+        <span id="notificationText">Reciting beautifully: 1/1</span>
+    </div>
+
+    <script>
+        // DOM Elements
+        const textInput = document.getElementById('textInput');
+        const outputText = document.getElementById('outputText');
+        const readBtn = document.getElementById('readBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        const saveBtn = document.getElementById('saveBtn');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const currentText = document.getElementById('currentText');
+        const textInfo = document.getElementById('textInfo');
+        const progressBar = document.getElementById('progressBar');
+        const currentTime = document.getElementById('currentTime');
+        const duration = document.getElementById('duration');
+        const speedSelect = document.getElementById('speedSelect');
+        const volumeSelect = document.getElementById('volumeSelect');
+        const qualitySelect = document.getElementById('qualitySelect');
+        const notification = document.getElementById('notification');
+        const notificationText = document.getElementById('notificationText');
+        const sampleButtons = document.querySelectorAll('.sample-btn');
+        const voiceOptions = document.querySelectorAll('.voice-option');
+
+        // App State
+        let isPlaying = false;
+        let speechSynthesis = window.speechSynthesis;
+        let currentUtterance = null;
+        let speechProgressInterval;
+        let currentTextContent = '';
+        let sentences = [];
+        let currentSentenceIndex = 0;
+        let selectedVoice = 'arabic';
+
+        // Initialize the app
+        function init() {
+            setupEventListeners();
+            showNotification('Welcome to Beautiful Quran TTS! Experience divine recitation.');
+            
+            // Add some initial sample text
+            textInput.value = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\nالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ\nالرَّحْمَٰنِ الرَّحِيمِ\nمَالِكِ يَوْمِ الدِّينِ";
+            processText();
+        }
+
+        // Process text for reading
+        function processText() {
+            const input = textInput.value.trim();
+            
+            if (!input) {
+                showNotification('Please enter some Quranic text to recite beautifully.');
+                return;
+            }
+            
+            currentTextContent = input;
+            
+            // Detect if text is Arabic
+            const isArabic = /[\u0600-\u06FF]/.test(input);
+            
+            // Update output display
+            outputText.textContent = input;
+            if (isArabic) {
+                outputText.classList.add('arabic');
+                outputText.style.textAlign = 'right';
+                outputText.style.direction = 'rtl';
+                outputText.innerHTML = `<div style="text-align: center; font-family: 'Amiri', serif; font-size: 1.8rem; line-height: 2.5;">${input}</div>`;
+            } else {
+                outputText.classList.remove('arabic');
+                outputText.style.textAlign = 'left';
+                outputText.style.direction = 'ltr';
+                outputText.innerHTML = `<div style="padding: 20px; font-size: 1.2rem; line-height: 1.8;">${input}</div>`;
+            }
+            
+            // Split text into sentences for better playback control
+            sentences = splitIntoSentences(input);
+            currentSentenceIndex = 0;
+            
+            // Update player info
+            currentText.textContent = isArabic ? 'Arabic Quranic Recitation' : 'English Translation';
+            textInfo.textContent = `${sentences.length} beautiful phrases ready`;
+            
+            showNotification('Text processed beautifully. Ready for recitation.');
+            updatePlaybackButtons();
+        }
+
+        // Split text into sentences
+        function splitIntoSentences(text) {
+            // Simple sentence splitting - can be improved
+            return text.split(/\n+|\.+|\!+|\?+|۔+/).filter(s => s.trim().length > 0);
+        }
+
+        // Read the processed text with beautiful voice
+        function readText() {
+            if (!currentTextContent) {
+                showNotification('No text to recite. Please enter some beautiful Quranic text.');
+                return;
+            }
+            
+            if (isPlaying) {
+                pausePlayback();
+                return;
+            }
+            
+            // Stop any ongoing speech
+            if (speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+            }
+            
+            const sentence = sentences[currentSentenceIndex];
+            if (!sentence) {
+                showNotification('Beautiful recitation completed.');
+                return;
+            }
+            
+            // Create speech utterance
+            const utterance = new SpeechSynthesisUtterance();
+            utterance.text = sentence.trim();
+            
+            // Set language based on selection
+            utterance.lang = selectedVoice === 'arabic' ? 'ar-SA' : 'en-US';
+            
+            // Set speech properties for beautiful voice
+            utterance.rate = parseFloat(speedSelect.value);
+            utterance.volume = parseFloat(volumeSelect.value);
+            utterance.pitch = selectedVoice === 'arabic' ? 0.9 : 1.0;
+            
+            // Event handlers
+            utterance.onstart = () => {
+                isPlaying = true;
+                updatePlaybackButtons();
+                startProgressTracking();
+                highlightCurrentSentence();
+                showNotification(`Reciting beautifully: ${currentSentenceIndex + 1}/${sentences.length}`);
+            };
+            
+            utterance.onend = () => {
+                isPlaying = false;
+                updatePlaybackButtons();
+                resetProgress();
+                
+                // Auto-play next sentence if available
+                if (currentSentenceIndex < sentences.length - 1) {
+                    currentSentenceIndex++;
+                    setTimeout(readText, 800);
+                } else {
+                    showNotification('Beautiful recitation completed. ماشاءاللہ');
+                    currentSentenceIndex = 0; // Reset to beginning
+                }
+            };
+            
+            utterance.onerror = (event) => {
+                console.error('Speech synthesis error:', event);
+                isPlaying = false;
+                updatePlaybackButtons();
+                resetProgress();
+                showNotification('Recitation paused. Please try again.');
+            };
+            
+            // Speak the text
+            currentUtterance = utterance;
+            speechSynthesis.speak(utterance);
+        }
+
+        // Start tracking speech progress
+        function startProgressTracking() {
+            clearInterval(speechProgressInterval);
+            let progress = 0;
+            
+            speechProgressInterval = setInterval(() => {
+                if (isPlaying && progress < 100) {
+                    progress += 2;
+                    progressBar.style.width = `${progress}%`;
+                    
+                    // Update time display (simulated)
+                    const currentSeconds = Math.floor(progress / 100 * 30);
+                    const durationSeconds = 30;
+                    currentTime.textContent = formatTime(currentSeconds);
+                    duration.textContent = formatTime(durationSeconds);
+                } else if (!isPlaying) {
+                    clearInterval(speechProgressInterval);
+                }
+            }, 300);
+        }
+
+        // Format time as MM:SS
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+
+        // Reset progress bar
+        function resetProgress() {
+            progressBar.style.width = '0%';
+            currentTime.textContent = '0:00';
+            duration.textContent = '0:00';
+            clearInterval(speechProgressInterval);
+        }
+
+        // Pause playback
+        function pausePlayback() {
+            if (speechSynthesis.speaking) {
+                speechSynthesis.pause();
+                isPlaying = false;
+                updatePlaybackButtons();
+                clearInterval(speechProgressInterval);
+                showNotification('Recitation paused');
+            }
+        }
+
+        // Resume playback
+        function resumePlayback() {
+            if (speechSynthesis.paused) {
+                speechSynthesis.resume();
+                isPlaying = true;
+                updatePlaybackButtons();
+                startProgressTracking();
+                showNotification('Resuming beautiful recitation');
+            }
+        }
+
+        // Stop playback
+        function stopPlayback() {
+            if (speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+                isPlaying = false;
+                resetProgress();
+                updatePlaybackButtons();
+                showNotification('Recitation stopped');
+            }
+        }
+
+        // Read next sentence
+        function readNextSentence() {
+            if (currentSentenceIndex < sentences.length - 1) {
+                if (speechSynthesis.speaking) {
+                    speechSynthesis.cancel();
+                }
+                currentSentenceIndex++;
+                readText();
+            } else {
+                showNotification('Beautiful recitation completed.');
+            }
+        }
+
+        // Read previous sentence
+        function readPrevSentence() {
+            if (currentSentenceIndex > 0) {
+                if (speechSynthesis.speaking) {
+                    speechSynthesis.cancel();
+                }
+                currentSentenceIndex--;
+                readText();
+            } else {
+                showNotification('At the beginning of recitation.');
+            }
+        }
+
+        // Highlight current sentence in output
+        function highlightCurrentSentence() {
+            // Simple implementation - in a real app, you would highlight the current sentence
+            // This is a visual enhancement for the demo
+            if (sentences.length > 0) {
+                const currentSentence = sentences[currentSentenceIndex];
+                outputText.innerHTML = `<div style="padding: 20px; font-size: 1.2rem; line-height: 1.8;">
+                    ${sentences.map((sentence, index) => 
+                        index === currentSentenceIndex 
+                            ? `<span class="highlight">${sentence}</span>` 
+                            : sentence
+                    ).join('<br>')}
+                </div>`;
+            }
+        }
+
+        // Clear input and output
+        function clearText() {
+            textInput.value = '';
+            outputText.innerHTML = `<div style="text-align: center; padding: 50px 20px; color: #b8b8b8;">
+                <i class="fas fa-quran" style="font-size: 3rem; margin-bottom: 20px; opacity: 0.5;"></i>
+                <p>Your beautiful Quranic recitation will appear here...</p>
+            </div>`;
+            outputText.classList.remove('arabic');
+            currentTextContent = '';
+            sentences = [];
+            currentSentenceIndex = 0;
+            stopPlayback();
+            currentText.textContent = 'No text loaded';
+            textInfo.textContent = 'Paste Quranic text and click "Read Beautifully"';
+            showNotification('Text cleared. Ready for new recitation.');
+        }
+
+        // Copy output text to clipboard
+        function copyToClipboard() {
+            if (!currentTextContent) {
+                showNotification('No text to copy.');
+                return;
+            }
+            
+            navigator.clipboard.writeText(currentTextContent)
+                .then(() => {
+                    showNotification('Text copied to clipboard!');
+                })
+                .catch(err => {
+                    console.error('Failed to copy text: ', err);
+                    showNotification('Failed to copy text. Please try again.');
+                });
+        }
+
+        // Save audio (simulated)
+        function saveAudio() {
+            if (!currentTextContent) {
+                showNotification('No recitation to save.');
+                return;
+            }
+            
+            showNotification('Saving beautiful recitation... (Feature in development)');
+            // In a real app, you would use the Web Audio API or a server to generate audio files
+        }
+
+        // Update playback buttons state
+        function updatePlaybackButtons() {
+            if (isPlaying) {
+                playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                prevBtn.disabled = currentSentenceIndex === 0;
+                nextBtn.disabled = currentSentenceIndex === sentences.length - 1;
+            } else {
+                playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+                prevBtn.disabled = currentSentenceIndex === 0 || sentences.length === 0;
+                nextBtn.disabled = currentSentenceIndex === sentences.length - 1 || sentences.length === 0;
+            }
+            
+            readBtn.disabled = !currentTextContent;
+        }
+
+        // Show notification
+        function showNotification(message) {
+            notificationText.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 4000);
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Read button
+            readBtn.addEventListener('click', () => {
+                processText();
+                setTimeout(readText, 100);
+            });
+            
+            // Clear button
+            clearBtn.addEventListener('click', clearText);
+            
+            // Copy button
+            copyBtn.addEventListener('click', copyToClipboard);
+            
+            // Save button
+            saveBtn.addEventListener('click', saveAudio);
+            
+            // Play/Pause button
+            playPauseBtn.addEventListener('click', () => {
+                if (isPlaying) {
+                    pausePlayback();
+                } else if (speechSynthesis.paused) {
+                    resumePlayback();
+                } else {
+                    if (currentTextContent) {
+                        readText();
+                    } else {
+                        showNotification('Please enter some beautiful Quranic text first.');
+                    }
+                }
+            });
+            
+            // Previous button
+            prevBtn.addEventListener('click', readPrevSentence);
+            
+            // Next button
+            nextBtn.addEventListener('click', readNextSentence);
+            
+            // Sample text buttons
+            sampleButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    textInput.value = button.getAttribute('data-text');
+                    processText();
+                    showNotification('Beautiful sample text loaded. Ready for recitation.');
+                });
+            });
+            
+            // Voice options
+            voiceOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    voiceOptions.forEach(opt => opt.classList.remove('active'));
+                    option.classList.add('active');
+                    selectedVoice = option.getAttribute('data-voice');
+                    
+                    if (isPlaying) {
+                        stopPlayback();
+                    }
+                    
+                    showNotification(`Voice set to: ${selectedVoice === 'arabic' ? 'Beautiful Arabic Recitation' : 'English Translation'}`);
+                });
+            });
+            
+            // Speed selection
+            speedSelect.addEventListener('change', () => {
+                if (isPlaying) {
+                    // Restart with new speed
+                    const currentIndexBefore = currentSentenceIndex;
+                    stopPlayback();
+                    setTimeout(() => {
+                        currentSentenceIndex = currentIndexBefore;
+                        readText();
+                    }, 100);
+                }
+            });
+            
+            // Volume selection
+            volumeSelect.addEventListener('change', () => {
+                if (isPlaying) {
+                    // Restart with new volume
+                    const currentIndexBefore = currentSentenceIndex;
+                    stopPlayback();
+                    setTimeout(() => {
+                        currentSentenceIndex = currentIndexBefore;
+                        readText();
+                    }, 100);
+                }
+            });
+        }
+
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+
+</body></html>
