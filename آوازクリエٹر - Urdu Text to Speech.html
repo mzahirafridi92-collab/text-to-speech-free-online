@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<!-- saved from url=(0043)file:///C:/Users/MUHAMMAD/Desktop/html.html -->
+<html lang="ur" dir="rtl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آوازクリエٹر - Urdu Text to Speech</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            direction: rtl;
+            color: #333;
+        }
+
+        /* Top Navigation */
+        .top-nav {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-items {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-item {
+            color: white;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Main Container */
+        .container {
+            display: flex;
+            gap: 2rem;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Text Input Section */
+        .text-input-section {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .text-input {
+            width: 100%;
+            height: 200px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+            font-size: 16px;
+            font-family: inherit;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+            background: #f8fafc;
+        }
+
+        .text-input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+        }
+
+        .text-counter {
+            text-align: left;
+            margin-top: 0.5rem;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* Controls Section */
+        .controls-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .generate-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .generate-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .generate-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .export-options {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .export-select {
+            padding: 0.75rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 350px;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* Voice Section */
+        .voice-section, .customization-section {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        h3 {
+            color: #1e293b;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .filter {
+            padding: 0.5rem 1rem;
+            background: #f1f5f9;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+
+        .filter.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .filter:hover {
+            background: #e2e8f0;
+        }
+
+        .filter.active:hover {
+            background: #5a6fd8;
+        }
+
+        /* Voice Library */
+        .library-info {
+            margin-bottom: 1rem;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .voice-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .voice-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .voice-item.active {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .voice-item:hover {
+            border-color: #c7d2fe;
+        }
+
+        .voice-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .voice-name {
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .voice-lang {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 0.25rem;
+        }
+
+        .play-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 10px;
+        }
+
+        .play-btn:hover {
+            background: #5a6fd8;
+            transform: scale(1.1);
+        }
+
+        /* Customization Controls */
+        .control-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .control-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #475569;
+            font-weight: 500;
+        }
+
+        .slider {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #e2e8f0;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+        }
+
+        .dropdown {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .dropdown:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        /* Audio Player */
+        .audio-player {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            z-index: 1000;
+        }
+
+        .audio-player.hidden {
+            display: none;
+        }
+
+        .close-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #ffffff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Scrollbar Styling */
+        .voice-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .voice-list::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 3px;
+        }
+
+        .voice-list::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+
+        .voice-list::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .controls-section {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: stretch;
+            }
+
+            .export-options {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <nav class="top-nav">
+        <div class="nav-items">
+            <span class="nav-item active">ٹیکسٹ ٹو اسپیچ</span>
+            <span class="nav-item">آواز تبدیل کرنے والا</span>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Text Input Area -->
+            <div class="text-input-section">
+                <textarea id="textInput" class="text-input" placeholder="اپنا متن یہاں لکھیں...">ایک چھوٹے سے گاؤں میں، ایک بلی جس کا نام وِسکرز تھا، نے تالاب میں ایک جادوئی مچھلی دریافت کی۔ مچھلی نے اپنی آزادی کے بدلے تین خواہشیں پوری کرنے کا وعدہ کیا۔ وِسکرز نے لامتناہی مچھلیوں، ایک آرام دہ بستر، اور ایک گھنٹی کی خواہش کی جو آہستہ بجتی تھی۔ مچھلی نے تینوں خواہشیں پوری کیں اور تیرتی ہوئی چلی گئی، وِسکرز کو سورج میں خوشی سے purring چھوڑ کر۔</textarea>
+                <div class="text-counter">
+                    <span id="charCount" style="color: rgb(100, 116, 139);">347/10000</span>
+                </div>
+            </div>
+
+            <!-- Voice Controls -->
+            <div class="controls-section">
+                <button id="generateBtn" class="generate-btn">
+                    <span>آواز بنائیں</span>
+                </button>
+                <div class="export-options">
+                    <select id="exportFormat" class="export-select">
+                        <option value="mp3">MP3</option>
+                        <option value="wav">WAV</option>
+                        <option value="video">ویڈیو کے لیے</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <!-- Voice Selection -->
+            <div class="voice-section">
+                <h3>آواز منتخب کریں</h3>
+                
+                <!-- Filters -->
+                <div class="filters">
+                    <span class="filter active" data-filter="all">تمام</span>
+                    <span class="filter" data-filter="popular">مقبول</span>
+                    <span class="filter" data-filter="tiktok">ٹک ٹاک</span>
+                    <span class="filter" data-filter="urdu">اردو</span>
+                    <span class="filter" data-filter="english">انگریزی</span>
+                </div>
+
+                <!-- Voice Library -->
+                <div class="voice-library">
+                    <div class="library-info">
+                        <span>آوازوں کی لائبریری (6)</span>
+                    </div>
+
+                    <!-- Voice List -->
+                    <div class="voice-list">
+                        <!-- Urdu Voices -->
+                        <div class="voice-item active" data-voice="zeeba" data-lang="urdu" data-gender="female" style="display: flex;">
+                            <div class="voice-info">
+                                <span class="voice-name">زیبہ</span>
+                                <span class="voice-lang">اردو</span>
+                            </div>
+                            <button class="play-btn" data-sample="سلام! میں زیبہ ہوں۔ یہ اردو کی آواز ہے۔">▶</button>
+                        </div>
+
+                        <div class="voice-item" data-voice="fazan" data-lang="urdu" data-gender="male" style="display: flex;">
+                            <div class="voice-info">
+                                <span class="voice-name">فیضان</span>
+                                <span class="voice-lang">اردو</span>
+                            </div>
+                            <button class="play-btn" data-sample="السلام علیکم! میں فیضان ہوں۔">▶</button>
+                        </div>
+
+                        <div class="voice-item" data-voice="nida" data-lang="urdu" data-gender="female" style="display: flex;">
+                            <div class="voice-info">
+                                <span class="voice-name">ندا</span>
+                                <span class="voice-lang">اردو</span>
+                            </div>
+                            <button class="play-btn" data-sample="ہیلو، میں ندا ہوں۔ آپ کیسے ہیں؟">▶</button>
+                        </div>
+
+                        <!-- English Voices -->
+                        <div class="voice-item" data-voice="jessi" data-lang="english" data-gender="female" style="display: flex;">
+                            <div class="voice-info">
+                                <span class="voice-name">Jessi</span>
+                                <span class="voice-lang">English</span>
+                            </div>
+                            <button class="play-btn" data-sample="Hello! I am Jessi. This is an English voice.">▶</button>
+                        </div>
+
+                        <div class="voice-item" data-voice="adam" data-lang="english" data-gender="male" style="display: flex;">
+                            <div class="voice-info">
+                                <span class="voice-name">Adam</span>
+                                <span class="voice-lang">English</span>
+                            </div>
+                            <button class="play-btn" data-sample="Hi there! I&#39;m Adam. Nice to meet you!">▶</button>
+                        </div>
+
+                        <div class="voice-item" data-voice="emma" data-lang="english" data-gender="female" style="display: flex;">
+                            <div class="voice-info">
+                                <span class="voice-name">Emma</span>
+                                <span class="voice-lang">English</span>
+                            </div>
+                            <button class="play-btn" data-sample="Good day! I am Emma. How can I help you?">▶</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Voice Customization -->
+            <div class="customization-section">
+                <h3>آواز کی کیسٹومائزیشن</h3>
+
+                <div class="control-group">
+                    <label>رفتار: <span id="speedValue">1x</span></label>
+                    <input type="range" id="speed" min="0.5" max="2" step="0.1" value="1" class="slider">
+                </div>
+
+                <div class="control-group">
+                    <label>آواز کی پچ: <span id="pitchValue">عام</span></label>
+                    <input type="range" id="pitch" min="0.5" max="2" step="0.1" value="1" class="slider">
+                </div>
+
+                <div class="control-group">
+                    <label>جذبات:</label>
+                    <select id="emotion" class="dropdown">
+                        <option value="neutral">عام</option>
+                        <option value="happy">خوش</option>
+                        <option value="sad">اداس</option>
+                        <option value="excited">پرجوش</option>
+                        <option value="angry">غصہ</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>لہجہ:</label>
+                    <select id="accent" class="dropdown">
+                        <option value="light">ہلکا لہجہ</option>
+                        <option value="medium" selected="">درمیانہ</option>
+                        <option value="heavy">گہرا لہجہ</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Player -->
+    <div id="audioPlayer" class="audio-player">
+        <audio id="generatedAudio" controls="" style="min-width: 300px;"></audio>
+        <button id="closePlayer" class="close-btn">×</button>
+    </div>
+
+    <script>
+        // DOM Elements
+        const textInput = document.getElementById('textInput');
+        const charCount = document.getElementById('charCount');
+        const generateBtn = document.getElementById('generateBtn');
+        const voiceItems = document.querySelectorAll('.voice-item');
+        const playButtons = document.querySelectorAll('.play-btn');
+        const filters = document.querySelectorAll('.filter');
+        const speedSlider = document.getElementById('speed');
+        const pitchSlider = document.getElementById('pitch');
+        const speedValue = document.getElementById('speedValue');
+        const pitchValue = document.getElementById('pitchValue');
+        const audioPlayer = document.getElementById('audioPlayer');
+        const generatedAudio = document.getElementById('generatedAudio');
+        const closePlayer = document.getElementById('closePlayer');
+        const emotionSelect = document.getElementById('emotion');
+        const accentSelect = document.getElementById('accent');
+
+        // Current selected voice and settings
+        let selectedVoice = 'zeeba';
+        let speechSynth = window.speechSynthesis;
+        let isPlaying = false;
+        let currentUtterance = null;
+
+        // Available voices data
+        const voicesData = {
+            'zeeba': { lang: 'ur', rate: 1, pitch: 1, gender: 'female' },
+            'fazan': { lang: 'ur', rate: 0.9, pitch: 0.8, gender: 'male' },
+            'nida': { lang: 'ur', rate: 1.1, pitch: 1.2, gender: 'female' },
+            'jessi': { lang: 'en-US', rate: 1, pitch: 1, gender: 'female' },
+            'adam': { lang: 'en-US', rate: 0.9, pitch: 0.8, gender: 'male' },
+            'emma': { lang: 'en-GB', rate: 1, pitch: 1.1, gender: 'female' }
+        };
+
+        // Character counter
+        textInput.addEventListener('input', function() {
+            const count = this.value.length;
+            charCount.textContent = `${count}/10000`;
+            
+            if (count > 9500) {
+                charCount.style.color = '#ef4444';
+            } else if (count > 8000) {
+                charCount.style.color = '#f59e0b';
+            } else {
+                charCount.style.color = '#64748b';
+            }
+        });
+
+        // Initialize character count
+        textInput.dispatchEvent(new Event('input'));
+
+        // Voice selection
+        voiceItems.forEach(item => {
+            item.addEventListener('click', function() {
+                voiceItems.forEach(v => v.classList.remove('active'));
+                this.classList.add('active');
+                selectedVoice = this.dataset.voice;
+            });
+        });
+
+        // Filter selection
+        filters.forEach(filter => {
+            filter.addEventListener('click', function() {
+                filters.forEach(f => f.classList.remove('active'));
+                this.classList.add('active');
+                filterVoices(this.dataset.filter);
+            });
+        });
+
+        // Play sample button - REAL TTS
+        playButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const sampleText = this.dataset.sample;
+                const voiceItem = this.closest('.voice-item');
+                const voiceName = voiceItem.dataset.voice;
+                
+                stopCurrentSpeech();
+                speakText(sampleText, voiceName, 1, 1);
+                
+                // Show playing state
+                this.textContent = '⏸';
+                setTimeout(() => {
+                    if (!isPlaying) {
+                        this.textContent = '▶';
+                    }
+                }, 2000);
+            });
+        });
+
+        // Speed slider
+        speedSlider.addEventListener('input', function() {
+            speedValue.textContent = `${this.value}x`;
+        });
+
+        // Pitch slider
+        pitchSlider.addEventListener('input', function() {
+            const pitch = parseFloat(this.value);
+            if (pitch < 0.8) {
+                pitchValue.textContent = 'نیچی';
+            } else if (pitch > 1.2) {
+                pitchValue.textContent = 'اونچی';
+            } else {
+                pitchValue.textContent = 'عام';
+            }
+        });
+
+        // Generate audio - REAL TTS
+        generateBtn.addEventListener('click', function() {
+            const text = textInput.value.trim();
+            
+            if (!text) {
+                alert('براہ کرم متن درج کریں');
+                return;
+            }
+            
+            if (text.length > 10000) {
+                alert('متن 10000 حروف سے زیادہ نہیں ہو سکتا');
+                return;
+            }
+            
+            // Show loading state
+            const originalText = this.innerHTML;
+            this.innerHTML = '<div class="loading"></div> <span>بنا رہا ہے...</span>';
+            this.disabled = true;
+            
+            // Stop any current speech
+            stopCurrentSpeech();
+            
+            // Get current settings
+            const speed = parseFloat(speedSlider.value);
+            const pitch = parseFloat(pitchSlider.value);
+            
+            // Generate speech
+            setTimeout(() => {
+                speakText(text, selectedVoice, speed, pitch);
+                
+                // Show audio player
+                audioPlayer.classList.remove('hidden');
+                
+                // Reset button
+                this.innerHTML = originalText;
+                this.disabled = false;
+            }, 500);
+        });
+
+        // Close audio player
+        closePlayer.addEventListener('click', function() {
+            audioPlayer.classList.add('hidden');
+            stopCurrentSpeech();
+        });
+
+        // Real Text-to-Speech Function
+        function speakText(text, voiceName, speed, pitch) {
+            if (speechSynth.speaking) {
+                speechSynth.cancel();
+            }
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            
+            // Set voice properties based on selection
+            const voiceConfig = voicesData[voiceName];
+            utterance.lang = voiceConfig.lang;
+            utterance.rate = speed * voiceConfig.rate;
+            utterance.pitch = pitch * voiceConfig.pitch;
+            
+            // Set volume based on emotion
+            const emotion = emotionSelect.value;
+            switch(emotion) {
+                case 'happy':
+                    utterance.rate *= 1.2;
+                    break;
+                case 'sad':
+                    utterance.rate *= 0.8;
+                    utterance.pitch *= 0.9;
+                    break;
+                case 'excited':
+                    utterance.rate *= 1.3;
+                    utterance.pitch *= 1.1;
+                    break;
+                case 'angry':
+                    utterance.rate *= 1.1;
+                    utterance.pitch *= 0.9;
+                    break;
+            }
+            
+            utterance.volume = 1;
+            
+            // Event listeners
+            utterance.onstart = function() {
+                isPlaying = true;
+                updatePlayButtons('⏸');
+            };
+            
+            utterance.onend = function() {
+                isPlaying = false;
+                updatePlayButtons('▶');
+            };
+            
+            utterance.onerror = function(event) {
+                console.error('Speech synthesis error:', event);
+                isPlaying = false;
+                updatePlayButtons('▶');
+                alert('آواز بنانے میں مسئلہ ہوا۔ براہ کرم دوبارہ کوشش کریں۔');
+            };
+            
+            currentUtterance = utterance;
+            speechSynth.speak(utterance);
+        }
+
+        // Stop current speech
+        function stopCurrentSpeech() {
+            if (speechSynth.speaking) {
+                speechSynth.cancel();
+                isPlaying = false;
+                updatePlayButtons('▶');
+            }
+        }
+
+        // Update all play buttons
+        function updatePlayButtons(text) {
+            playButtons.forEach(btn => {
+                btn.textContent = text;
+            });
+        }
+
+        // Filter voices function
+        function filterVoices(filter) {
+            const voices = document.querySelectorAll('.voice-item');
+            
+            voices.forEach(voice => {
+                const voiceLang = voice.dataset.lang;
+                const voiceName = voice.dataset.voice;
+                
+                switch(filter) {
+                    case 'all':
+                        voice.style.display = 'flex';
+                        break;
+                    case 'urdu':
+                        voice.style.display = voiceLang === 'urdu' ? 'flex' : 'none';
+                        break;
+                    case 'english':
+                        voice.style.display = voiceLang === 'english' ? 'flex' : 'none';
+                        break;
+                    case 'popular':
+                        voice.style.display = (voiceName === 'zeeba' || voiceName === 'jessi' || voiceName === 'adam') ? 'flex' : 'none';
+                        break;
+                    case 'tiktok':
+                        voice.style.display = (voiceName === 'nida' || voiceName === 'jessi') ? 'flex' : 'none';
+                        break;
+                    default:
+                        voice.style.display = 'flex';
+                }
+            });
+        }
+
+        // Initialize with all voices
+        filterVoices('all');
+
+        // Stop speech when page is hidden
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden) {
+                stopCurrentSpeech();
+            }
+        });
+    </script>
+
+</body></html>
